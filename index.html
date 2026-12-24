@@ -66,6 +66,34 @@
   }
   @media (prefers-reduced-motion:reduce){section{animation:none}}
 
+
+  /* v2 눈에 띄는 리디자인 */
+  body{background:#f7f5f0;color:#14161c}
+  .wrap{max-width:1080px;padding:2.2rem 1.25rem 3rem}
+  .brand{color:#14161c;font-size:3rem}
+  .badge{background:#14161c;color:#f7f5f0;border:none}
+  .hero{flex-direction:row-reverse;justify-content:space-between;margin-top:3rem;gap:2.5rem}
+  .hero img.profile{width:min(320px,72vw);height:auto;aspect-ratio:1;border-radius:28px;border:none;box-shadow:16px 16px 0 #7dd3fc}
+  h1{font-size:clamp(3rem,9vw,5.6rem);text-transform:uppercase}
+  h1 .grad{background:linear-gradient(90deg,#0369a1,#7c3aed);-webkit-background-clip:text;background-clip:text}
+  .tagline{color:#3f4657;font-size:1.25rem}
+  .tagline strong{color:#14161c}
+  .links a{color:#14161c;border:2px solid #14161c;background:transparent;border-radius:14px}
+  .links a.primary{background:#14161c;color:#fff;border-color:#14161c}
+  h2{color:#0369a1;font-size:1rem}
+  .lead{color:#232733;font-size:1.2rem}
+  .quote{color:#232733;border-left:5px solid #7c3aed;font-size:1.35rem;font-weight:700}
+  .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem .2rem 1.2rem;gap:1.2rem}
+  .card{flex:0 0 min(320px,82vw);scroll-snap-align:start;background:#fff;border:2px solid #14161c;border-radius:22px;box-shadow:8px 8px 0 rgba(20,22,28,.9)}
+  .card:hover{transform:translateY(-6px) rotate(-.5deg);border-color:#14161c}
+  .card p{color:#3f4657}
+  .card img.shot{border:1px solid #e2e0d8;height:380px}
+  .chips span{background:#fff;border:2px solid #14161c;color:#14161c;font-weight:600}
+  footer{color:#3f4657;border-top:2px solid #14161c}
+  .marquee{overflow:hidden;white-space:nowrap;border-block:2px solid #14161c;padding:.55rem 0;margin:3rem -1.25rem 0;font-weight:800;letter-spacing:.08em}
+  .marquee div{display:inline-block;animation:slide 22s linear infinite}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.marquee div{animation:none}}
 </style>
 </head>
 <body>
@@ -81,6 +109,7 @@
     <a href="https://github.com/harumaru77">GitHub</a>
   </div>
 
+  <div class="marquee" aria-hidden="true"><div>LESS DOING · MORE DESIGNING · BUILD IN PUBLIC · AI AGENTS · LESS DOING · MORE DESIGNING · BUILD IN PUBLIC · AI AGENTS ·&nbsp;</div></div>
   <section>
     <h2>About</h2>
     <p class="lead">금융 IT에서 전자문서 시스템을 맡고 있습니다. 필요한 앱은 찾아 쓰기보다
