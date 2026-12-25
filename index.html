@@ -116,9 +116,9 @@
   .snowcap{position:absolute;left:6%;right:6%;top:-6px;height:34px;background:radial-gradient(ellipse at 50% 100%,#fff 55%,rgba(255,255,255,0) 72%);border-radius:50%;filter:blur(1px);pointer-events:none}
 
   /* 카드 자동 흐름 */
-  .grid{overflow:hidden;scroll-snap-type:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
-  .track{display:flex;gap:1.2rem;width:max-content;animation:flow 46s linear infinite}
-  .grid:hover .track,.grid:active .track{animation-play-state:paused}
+  .grid{overflow-x:auto;scroll-snap-type:none;scrollbar-width:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  .track{display:flex;gap:1.2rem;width:max-content}.grid::-webkit-scrollbar{display:none}.grid.dragging{cursor:grabbing}
+  
   @keyframes flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @media (prefers-reduced-motion:reduce){.track{animation:none}.grid{overflow-x:auto}}
 </style>
@@ -202,7 +202,22 @@
 (function(){var g=document.querySelector('.grid');if(!g)return;
  var t=document.createElement('div');t.className='track';
  while(g.firstChild)t.appendChild(g.firstChild);
- t.innerHTML+=t.innerHTML; g.appendChild(t);})();
+ t.innerHTML+=t.innerHTML; g.appendChild(t);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ var paused=false,resumeTimer=null,last=performance.now(),pos=0;
+ function pause(){paused=true;clearTimeout(resumeTimer);}
+ function resumeSoon(){clearTimeout(resumeTimer);resumeTimer=setTimeout(function(){paused=false;pos=g.scrollLeft;},2500);}
+ ['pointerdown','touchstart','wheel'].forEach(function(e){g.addEventListener(e,pause,{passive:true});});
+ ['pointerup','pointercancel','touchend'].forEach(function(e){g.addEventListener(e,resumeSoon,{passive:true});});
+ g.addEventListener('mouseenter',pause);
+ g.addEventListener('mouseleave',resumeSoon);
+ g.addEventListener('scroll',function(){if(paused){pos=g.scrollLeft;resumeSoon();}},{passive:true});
+ function tick(now){var dt=Math.min(now-last,50);last=now;
+   if(!paused){pos+=dt*0.045;var half=t.scrollWidth/2;
+     if(pos>=half)pos-=half;
+     g.scrollLeft=pos;}
+   requestAnimationFrame(tick);}
+ requestAnimationFrame(tick);})();
 </script>
 </body>
 </html>
