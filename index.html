@@ -121,6 +121,10 @@
   
   @keyframes flow{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @media (prefers-reduced-motion:reduce){.track{animation:none}.grid{overflow-x:auto}}
+
+  /* 카드 거울 반사 */
+  .card{-webkit-box-reflect:below 14px linear-gradient(transparent 72%,rgba(255,255,255,.28))}
+  .grid{padding-bottom:110px}
 </style>
 </head>
 <body>
@@ -202,7 +206,7 @@
 (function(){var g=document.querySelector('.grid');if(!g)return;
  var t=document.createElement('div');t.className='track';
  while(g.firstChild)t.appendChild(g.firstChild);
- t.innerHTML+=t.innerHTML; g.appendChild(t);
+ var dup=t.cloneNode(true);dup.setAttribute('aria-hidden','true');while(dup.firstChild)t.appendChild(dup.firstChild); g.appendChild(t);
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  var paused=false,resumeTimer=null,last=performance.now(),pos=0;
  function pause(){paused=true;clearTimeout(resumeTimer);}
