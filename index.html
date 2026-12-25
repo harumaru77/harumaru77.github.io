@@ -127,6 +127,12 @@
   .grid{padding-bottom:110px}
 
   .hero img.profile{width:min(300px,78vw);object-fit:contain;background:#0b2c50;padding:6px}
+
+  @media (min-width:768px){
+    .hero{flex-direction:row;flex-wrap:nowrap;align-items:center;gap:3rem}
+    .hero>div:last-child{flex:1;min-width:0}
+    .hero img.profile{width:320px}
+  }
 </style>
 </head>
 <body>
